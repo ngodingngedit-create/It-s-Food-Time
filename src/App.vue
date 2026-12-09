@@ -358,6 +358,7 @@ const fetchProducts = async () => {
   try {
     const { data, error } = await supabase.from('products').select('*')
     if (error) throw error
+    if (!Array.isArray(data) || data.length === 0) return
 
     // Map Supabase products to App structure
     menu.value = data.map(p => {
